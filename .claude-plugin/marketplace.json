@@ -1,0 +1,12 @@
+{
+  "name": "buttplug-mcp",
+  "owner": {
+    "name": "VictoriqueMoe"
+  },
+  "plugins": [
+    {
+      "name": "buttplug",
+      "source": "./"
+    }
+  ]
+}

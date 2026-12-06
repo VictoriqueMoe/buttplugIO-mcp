@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "toys": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/${OS:-unix}/buttplug-mcp"
+    }
+  }
+}

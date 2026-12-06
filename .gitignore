@@ -1,0 +1,5 @@
+.idea
+*.exe
+!bin/Windows_NT/buttplug-mcp.exe
+cmd
+.superpowers

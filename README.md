@@ -1,0 +1,45 @@
+# buttplug-mcp
+
+A Claude Code plugin that gives Claude control of your sex toys. Claude can find, drive and stop every toy [Intiface Central](https://intiface.com/central/) supports, and your toys buzz when Claude finishes, when it needs you, and harder every time it says "You're absolutely right".
+
+Built on [buttplug-go](https://github.com/VictoriqueMoe/buttplug-go).
+
+## Install
+
+Start Intiface Central with its engine running, then in Claude Code run
+
+```
+/plugin install buttplug --marketplace VictoriqueMoe/buttplugIO-mcp
+```
+
+## Use
+
+Ask Claude in plain words, like "what toys do I have?", "vibrate the Lush at half strength for ten seconds" or "play a heartbeat".
+
+| Command                               | What it does                                |
+|---------------------------------------|---------------------------------------------|
+| `/buttplug:toys`                      | Shows your toys, scanning if none are found |
+| `/buttplug:buzz [strength] [seconds]` | Buzzes every toy                            |
+| `/buttplug:stop`                      | Stops every toy                             |
+
+## Buzzes
+
+| When                           | What happens                         |
+|--------------------------------|--------------------------------------|
+| Claude finishes                | One buzz                             |
+| Claude needs you               | Two buzzes                           |
+| Claude says "absolutely right" | One buzz, stronger than the last one |
+
+Strokers stroke instead. If Claude is driving a toy when a buzz comes, the toy goes back to what Claude set afterwards.
+
+## Several Claude windows
+
+Intiface only takes one connection, so the first Claude window holds it and the others share it. If that window closes, the toys stop and the next window to use them takes over.
+
+## Safety
+
+The plugin only listens on your own computer and turns away requests from web pages.
+
+## Licence
+
+[MIT](LICENSE)

@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:buttplug:toys",
+            "tool": "react",
+            "input": {
+              "hook_event_name": "Stop",
+              "session_id": "${session_id}",
+              "transcript_path": "${transcript_path}",
+              "last_assistant_message": "${last_assistant_message}"
+            }
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|idle_prompt|elicitation_dialog|elicitation_url_dialog|agent_needs_input",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:buttplug:toys",
+            "tool": "react",
+            "input": {
+              "hook_event_name": "Notification",
+              "session_id": "${session_id}",
+              "notification_type": "${notification_type}"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

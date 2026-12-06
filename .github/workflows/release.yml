@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version tag (e.g. v1.0.0)"
+        required: true
+        type: string
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+
+      - name: Validate version format
+        run: |
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Version must match vX.Y.Z format"
+            exit 1
+          fi
+
+      - name: Check tag does not already exist
+        run: |
+          if git rev-parse "$VERSION" >/dev/null 2>&1; then
+            echo "Tag $VERSION already exists"
+            exit 1
+          fi
+
+      - name: Test
+        run: go test ./...
+
+      - name: Build the plugin's programs
+        run: |
+          build() {
+            GOOS="$1" GOARCH="$2" CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$3" .
+          }
+          build windows amd64 bin/Windows_NT/buttplug-mcp.exe
+          build darwin arm64 bin/unix/darwin-arm64/buttplug-mcp
+          build darwin amd64 bin/unix/darwin-amd64/buttplug-mcp
+          build linux amd64 bin/unix/linux-amd64/buttplug-mcp
+          build linux arm64 bin/unix/linux-arm64/buttplug-mcp
+          chmod +x bin/unix/buttplug-mcp
+
+      - name: Set the plugin's version
+        run: |
+          jq --arg version "${VERSION#v}" '.version = $version' .claude-plugin/plugin.json > plugin.json.new
+          mv plugin.json.new .claude-plugin/plugin.json
+
+      - name: Commit, tag and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bin .claude-plugin/plugin.json
+          git update-index --chmod=+x bin/unix/buttplug-mcp
+          git commit -m "Release $VERSION"
+          git tag "$VERSION"
+          git push origin HEAD "$VERSION"
