@@ -32,6 +32,18 @@ Ask Claude in plain words, like "what toys do I have?", "vibrate the Lush at hal
 
 Strokers stroke instead. If Claude is driving a toy when a buzz comes, the toy goes back to what Claude set afterwards.
 
+## Settings
+
+Change these in `/config`, or with `claude plugin configure buttplug`, then run `/reload-plugins`.
+
+| Setting                    | Default  | What it does                                          |
+|----------------------------|----------|-------------------------------------------------------|
+| Buzz when Claude finishes  | On       | One buzz when Claude finishes                         |
+| Buzz when Claude needs you | On       | Two buzzes when Claude needs you                      |
+| Buzz strength              | 0.5      | How strong each buzz is, from 0 to 1                  |
+| Buzz length                | 1 second | How long each buzz lasts                              |
+| Absolutely right climb     | 0.1      | Strength added each time Claude says absolutely right |
+
 ## Several Claude windows
 
 Intiface only takes one connection, so the first Claude window holds it and the others share it. If that window closes, the toys stop and the next window to use them takes over.

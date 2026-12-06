@@ -20,7 +20,7 @@ const listToys = `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name"
 func seat(t *testing.T, intiface, address string) *app.Seat {
 	t.Helper()
 
-	s := &app.Seat{Address: address, Build: func() (*hub.Hub, *hook.Hook) {
+	s := &app.Seat{Address: address, Build: func() (*hub.Hub, *hook.Manager) {
 		h := hub.New(intiface, "test app")
 		return h, hook.New(h, hook.Settings{Strength: 0.5, Buzz: 50 * time.Millisecond, Climb: 0.1, Projects: t.TempDir()})
 	}}

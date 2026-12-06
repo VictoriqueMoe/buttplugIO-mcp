@@ -21,7 +21,7 @@ import (
 type (
 	Seat struct {
 		Address string
-		Build   func() (*hub.Hub, *hook.Hook)
+		Build   func() (*hub.Hub, *hook.Manager)
 		mu      sync.Mutex
 		server  *http.Server
 		hub     *hub.Hub

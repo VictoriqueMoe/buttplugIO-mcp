@@ -24,6 +24,18 @@ type (
 
 var Off = Level{Exact: true}
 
+func Pulses(times int, level Level, length time.Duration) []Beat {
+	var beats []Beat
+	for i := range times {
+		if i > 0 {
+			beats = append(beats, Beat{Level: Off, For: length})
+		}
+		beats = append(beats, Beat{Level: level, For: length})
+	}
+
+	return beats
+}
+
 func (p Program) At(now time.Time) (Level, time.Time) {
 	round := p.round()
 	elapsed := max(now.Sub(p.Start), 0)

@@ -1,4 +1,4 @@
-package hook
+package transcript
 
 import (
 	"bufio"
@@ -105,7 +105,7 @@ func spokenIn(line []byte) ([]Said, error) {
 
 	var said []Said
 	for _, written := range blocks {
-		if written.Type == "text" && mentions(written.Text) {
+		if written.Type == "text" && Mentions(written.Text) {
 			said = append(said, Said{UUID: found.UUID, Text: written.Text})
 		}
 	}
@@ -113,6 +113,6 @@ func spokenIn(line []byte) ([]Said, error) {
 	return said, nil
 }
 
-func mentions(text string) bool {
+func Mentions(text string) bool {
 	return strings.Contains(strings.ToLower(text), phrase)
 }

@@ -30,12 +30,18 @@ type (
 func hookUp(t *testing.T, toys ...string) hooked {
 	t.Helper()
 
+	return hookWith(t, true, true, toys...)
+}
+
+func hookWith(t *testing.T, finished, needsYou bool, toys ...string) hooked {
+	t.Helper()
+
 	if len(toys) == 0 {
 		toys = []string{mock.Dolce}
 	}
 	h, server := connect(t, mock.Standard{Toys: toys})
 	projects := t.TempDir()
-	k := hook.New(h, hook.Settings{Strength: 0.5, Buzz: 50 * time.Millisecond, Climb: 0.1, Projects: projects})
+	k := hook.New(h, hook.Settings{Finished: finished, NeedsYou: needsYou, Strength: 0.5, Buzz: 50 * time.Millisecond, Climb: 0.1, Projects: projects})
 	host := httptest.NewServer(app.Handler(h, k))
 	t.Cleanup(host.Close)
 
@@ -91,6 +97,33 @@ func TestHook_StopBuzzesOnce(t *testing.T) {
 
 	// then
 	assert.Equal(t, []float64{10, 0}, sent(t, k.server, 0, 0, 2))
+}
+
+func TestHook_StaysStillWhenSwitchedOff(t *testing.T) {
+	// given
+	k := hookWith(t, false, false)
+
+	// when
+	k.send(t, stopped("", "You're absolutely right."))
+	k.send(t, noticed("permission_prompt"))
+
+	// then
+	time.Sleep(300 * time.Millisecond)
+	assert.Zero(t, k.server.Count("OutputCmd"))
+}
+
+func TestHook_EachHookSwitchesOffAlone(t *testing.T) {
+	// given
+	k := hookWith(t, false, true)
+
+	// when
+	k.send(t, stopped("", "All done."))
+	k.send(t, noticed("permission_prompt"))
+
+	// then
+	assert.Equal(t, []float64{10, 0, 10, 0}, sent(t, k.server, 0, 0, 4))
+	time.Sleep(300 * time.Millisecond)
+	assert.Equal(t, []float64{10, 0, 10, 0}, history(k.server, 0))
 }
 
 func TestHook_NeedsYouBuzzesTwice(t *testing.T) {

@@ -30,6 +30,8 @@ func run(args []string) error {
 	flags := flag.NewFlagSet(appName, flag.ExitOnError)
 	intiface := flags.String("intiface", "ws://localhost:12345", "Intiface's address")
 	listen := flags.String("listen", "127.0.0.1:6969", "where the first Claude window shares its connection with the others")
+	finished := flags.Bool("finished", true, "buzz once when Claude finishes, harder each time it says you're absolutely right")
+	needsYou := flags.Bool("needs-you", true, "buzz twice when Claude needs you")
 	strength := flags.Float64("strength", 0.5, "strength of hook buzzes, from 0 to 1")
 	buzz := flags.Duration("buzz", time.Second, "length of one hook buzz")
 	climb := flags.Float64("climb", 0.1, "strength added each time Claude says you're absolutely right")
@@ -49,12 +51,12 @@ func run(args []string) error {
 	if err != nil {
 		return fmt.Errorf("find your home folder: %w", err)
 	}
-	settings := hook.Settings{Strength: *strength, Buzz: *buzz, Climb: *climb, Projects: filepath.Join(home, ".claude", "projects")}
+	settings := hook.Settings{Finished: *finished, NeedsYou: *needsYou, Strength: *strength, Buzz: *buzz, Climb: *climb, Projects: filepath.Join(home, ".claude", "projects")}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	seat := &app.Seat{Address: *listen, Build: func() (*hub.Hub, *hook.Hook) {
+	seat := &app.Seat{Address: *listen, Build: func() (*hub.Hub, *hook.Manager) {
 		h := hub.New(*intiface, appName)
 		return h, hook.New(h, settings)
 	}}

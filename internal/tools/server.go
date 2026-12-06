@@ -12,14 +12,14 @@ import (
 
 type (
 	toolkit struct {
-		hub  *hub.Hub
-		hook *hook.Hook
+		hub   *hub.Hub
+		hooks *hook.Manager
 	}
 )
 
-func New(h *hub.Hub, k *hook.Hook) *mcp.Server {
+func New(h *hub.Hub, hooks *hook.Manager) *mcp.Server {
 	server := mcp.NewServer(&mcp.Implementation{Name: "buttplug-mcp", Version: "v1.0.0"}, nil)
-	kit := toolkit{hub: h, hook: k}
+	kit := toolkit{hub: h, hooks: hooks}
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_toys",

@@ -1,6 +1,14 @@
-package hook
+package engine
+
+import "github.com/VictoriqueMoe/buttplugIO-mcp/internal/hub"
 
 type (
+	Engine interface {
+		Name() string
+		Enabled() bool
+		React(event Event) []hub.Beat
+	}
+
 	Event struct {
 		HookEventName        string `json:"hook_event_name" jsonschema:"the Claude Code hook event, Stop or Notification"`
 		SessionID            string `json:"session_id,omitzero" jsonschema:"the Claude Code session"`

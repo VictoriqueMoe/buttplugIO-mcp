@@ -13,8 +13,8 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-func Handler(h *hub.Hub, k *hook.Hook) http.Handler {
-	server := tools.New(h, k)
+func Handler(h *hub.Hub, hooks *hook.Manager) http.Handler {
+	server := tools.New(h, hooks)
 
 	mux := http.NewServeMux()
 

@@ -99,6 +99,18 @@ func TestProgram_Done_CountsEveryRound(t *testing.T) {
 	assert.True(t, program.Done(start.Add(900*time.Millisecond)))
 }
 
+func TestPulses_RestBetweenEachPulse(t *testing.T) {
+	// when
+	beats := Pulses(2, Level{Strength: 0.5}, time.Second)
+
+	// then
+	assert.Equal(t, []Beat{
+		{Level: Level{Strength: 0.5}, For: time.Second},
+		{Level: Off, For: time.Second},
+		{Level: Level{Strength: 0.5}, For: time.Second},
+	}, beats)
+}
+
 func TestProgram_Done(t *testing.T) {
 	// given
 	program := Program{Start: start, Beats: []Beat{full, half}, After: Off}
