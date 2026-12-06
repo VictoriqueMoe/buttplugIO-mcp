@@ -1,0 +1,33 @@
+{
+  "manifest_version": "0.3",
+  "name": "buttplug",
+  "display_name": "Buttplug",
+  "version": "0.0.0",
+  "description": "Lets Claude find, drive and stop every toy Intiface Central supports.",
+  "author": {
+    "name": "VictoriqueMoe"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VictoriqueMoe/buttplugIO-mcp"
+  },
+  "homepage": "https://github.com/VictoriqueMoe/buttplugIO-mcp",
+  "license": "MIT",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/buttplug-mcp.exe",
+    "mcp_config": {
+      "command": "${__dirname}/server/buttplug-mcp",
+      "args": [],
+      "env": {},
+      "platform_overrides": {
+        "darwin": {
+          "command": "${__dirname}/server/darwin/buttplug-mcp"
+        }
+      }
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32", "darwin"]
+  }
+}

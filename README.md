@@ -12,6 +12,10 @@ Start Intiface Central with its engine running, then in Claude Code run
 /plugin install buttplug --marketplace VictoriqueMoe/buttplugIO-mcp
 ```
 
+### Claude desktop app
+
+For chat in the Claude desktop app on Windows or macOS, download `buttplug.mcpb` from the [latest release](https://github.com/VictoriqueMoe/buttplugIO-mcp/releases/latest) and open it to install the extension. Chat gets every toy tool, but not the buzzes, because chat has no hooks.
+
 ## Use
 
 Ask Claude in plain words, like "what toys do I have?", "vibrate the Lush at half strength for ten seconds" or "play a heartbeat".

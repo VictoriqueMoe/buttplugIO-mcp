@@ -57,6 +57,17 @@ jobs:
           build linux arm64
           (cd dist && sha256sum buttplug-mcp-*) > checksums.txt
 
+      - name: Pack the desktop extension
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q llvm
+          mkdir -p extension/server/darwin
+          jq --arg version "${VERSION#v}" '.version = $version' desktop/manifest.json > extension/manifest.json
+          cp dist/buttplug-mcp-windows-amd64.exe extension/server/buttplug-mcp.exe
+          llvm-lipo -create -output extension/server/darwin/buttplug-mcp dist/buttplug-mcp-darwin-amd64 dist/buttplug-mcp-darwin-arm64
+          chmod +x extension/server/darwin/buttplug-mcp
+          npx -y @anthropic-ai/mcpb pack extension dist/buttplug.mcpb
+
       - name: Set the plugin's version
         run: |
           jq --arg version "${VERSION#v}" '.version = $version' .claude-plugin/plugin.json > plugin.json.new
